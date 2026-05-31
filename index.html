@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Sayangkuuu! ❤️</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Container Utama (Pas untuk Layar HP) */
+        .card-container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 10;
+            animation: muncul 1.5s ease-out;
+        }
+
+        @keyframes muncul {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Foto Bulat Sesuai Gambar Kamu */
+        .foto-pacar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff477e;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #ff7096;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .pesan {
+            color: #4a4a4a;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 4px solid #ff477e;
+            text-align: left;
+        }
+
+        .Tombol-cinta {
+            background: linear-gradient(45deg, #ff477e, #ff7096);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        .Tombol-cinta:active {
+            transform: scale(0.95);
+        }
+
+        .hati {
+            position: absolute;
+            color: #ff477e;
+            font-size: 20px;
+            position: fixed;
+            top: -10%;
+            z-index: 1;
+            animation: jatuh linear infinite;
+        }
+
+        @keyframes jatuh {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 1; }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <img id="fotoPacar" src="" alt="Foto Pacar" class="foto-pacar">
+        
+        <h1>Selamat Ulang Tahunn yang ke 19 Sengg! 🎉</h1>
+        <h2>Happy Birthday ❤️</h2>
+        
+        <div class="pesan">
+            <p>Di hari kamu lahirr, semoga apa yang kamu doa kan, apa yang kamu impikan terwujud yaa sengg, semogaa karir nya suksess, panjang umur, sehat selaluu, aamiinnn.</p>
+            <br>
+            <p>Semoga suka sama hadiah yang aku kasih besok ya sengg, lovee youu endutt! 💖</p>
+        </div>
+
+        <button class="Tombol-cinta" onclick="tambahHati()">pencet dutt!! </button>
+    </div>
+
+    <script>
+        // ====================================================================
+        // CARA PASANG: Taruh link Google Drive foto pacarmu di dalam tanda kutip di bawah ini!
+        // Pastikan settingan foto di Google Drive sudah "Siapa saja yang memiliki link"
+        // ====================================================================
+        const linkGoogleDriveUmat = "https://drive.google.com/file/d/1DpLHEMtdyR72hGcWr4Z_L54ChzjDUvjU/view?usp=drive_link";
+
+        
+        // Script otomatis untuk mengubah link Drive biasa menjadi gambar
+        function konversiLinkDrive(link) {
+            try {
+                let id = "";
+                if (link.includes("drive.google.com/file/d/")) {
+                    id = link.split("/file/d/")[1].split("/")[0];
+                } else if (link.includes("id=")) {
+                    id = link.split("id=")[1].split("&")[0];
+                }
+                return id ? `https://lh3.googleusercontent.com/d/${id}` : "https://drive.google.com/file/d/1DpLHEMtdyR72hGcWr4Z_L54ChzjDUvjU/view?usp=drive_link";
+            } catch (e) {
+                return "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500";
+            }
+        }
+
+        // Pasang hasil konversi ke elemen gambar
+        document.getElementById("fotoPacar").src = konversiLinkDrive(linkGoogleDriveUmat);
+
+        // Efek Hati Jatuh
+        function buatHatiOtomatis() {
+            const hati = document.createElement('div');
+            hati.classList.add('hati');
+            hati.innerHTML = '❤️';
+            hati.style.left = Math.random() * 100 + "vw";
+            hati.style.animationDuration = Math.random() * 3 + 2 + "s";
+            hati.style.fontSize = Math.random() * 20 + 10 + "px";
+            
+            document.body.appendChild(hati);
+            
+            setTimeout(() => { hati.remove(); }, 5000);
+        }
+
+        setInterval(buatHatiOtomatis, 400);
+
+        function tambahHati() {
+            alert("Karna kamu uda pencett jadi makin endutt WKWKWKWWK! 😜 ");
+            for(let i=0; i<15; i++) {
+                setTimeout(buatHatiOtomatis, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
